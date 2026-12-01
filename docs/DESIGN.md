@@ -839,7 +839,9 @@ more than the limit while every request still succeeds.
     Dependabot cannot see.
   - `.pre-commit-config.yaml` has `detect-private-key` and a pinned `gitleaks` hook
   - `dependabot.yml` (uv, github-actions, docker, pre-commit; Conventional Commit prefixes
-    `build`/`ci` with scope). pre-commit.ci is not used: its autoupdate would drop the SHA pins.
+    `build`/`ci` with scope). Monthly runs open two PRs at most: the `actions` group and one
+    `dependencies` multi-ecosystem group for uv, docker and pre-commit. pre-commit.ci is not
+    used: its autoupdate would drop the SHA pins.
   - `ISSUE_TEMPLATE/`, `pull_request_template.md` and `CODEOWNERS`
 - Start from the templates in `docs/research/python-packaging-best-practices-templates/`, with
   actions pinned by SHA.
