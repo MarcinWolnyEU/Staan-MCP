@@ -12,6 +12,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Dependabot version updates run monthly instead of weekly.
+- Dependabot opens at most two PRs per run: GitHub Actions, and one for uv, Docker and pre-commit.
 
 ### Fixed
 

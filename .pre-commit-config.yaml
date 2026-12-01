@@ -29,7 +29,7 @@ repos:
         args: [--fix, --show-fixes, --exit-non-zero-on-fix]
       - id: ruff-format
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 46787482b9fb2003c56e0f7592e312ef381829d9 # frozen: 0.13.6
+    rev: 00eaed0068329eb6ca6bcb8de7b46c372d8d1c19 # frozen: 0.13.9
     hooks:
       - id: uv-lock
   - repo: https://github.com/crate-ci/typos
