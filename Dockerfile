@@ -14,7 +14,7 @@
 # ecosystem) only recognises that form; a tag built from an ARG (`uv:${UV_VERSION}`) makes it skip
 # the line, so do not reintroduce ARGs here. The uv tag is bumped by Dependabot independently of
 # the `uv-version` dependency group in pyproject.toml (tests/repo only checks the major version). Both images ship amd64 and arm64.
-FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 FROM python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS builder
 COPY --from=uv /uv /uvx /bin/
