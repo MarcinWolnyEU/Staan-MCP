@@ -71,10 +71,26 @@ def test_dependabot_commits_are_conventional() -> None:
     config = load_yaml(".github/dependabot.yml")
     ecosystems = {entry["package-ecosystem"] for entry in config["updates"]}
     assert ecosystems == {"uv", "github-actions", "docker", "pre-commit"}
+    groups = config.get("multi-ecosystem-groups", {})
     for entry in config["updates"]:
-        message = entry["commit-message"]
+        # A member of a multi-ecosystem group may not set commit-message; the group's applies.
+        if "multi-ecosystem-group" in entry:
+            assert "commit-message" not in entry, entry
+            message = groups[entry["multi-ecosystem-group"]]["commit-message"]
+        else:
+            message = entry["commit-message"]
         assert message["prefix"] in CONVENTIONAL_TYPES, entry
         assert message["include"] == "scope", entry
+
+
+def test_dependabot_opens_one_pr_for_actions_and_one_for_everything_else() -> None:
+    config = load_yaml(".github/dependabot.yml")
+    by_ecosystem = {entry["package-ecosystem"]: entry for entry in config["updates"]}
+    assert by_ecosystem["github-actions"]["groups"]["actions"]["patterns"] == ["*"]
+    others = [by_ecosystem[name] for name in ("uv", "docker", "pre-commit")]
+    assert {entry["multi-ecosystem-group"] for entry in others} == {"dependencies"}
+    assert all(entry["patterns"] == ["*"] for entry in others)
+    assert set(config["multi-ecosystem-groups"]) == {"dependencies"}
 
 
 def test_pre_commit_ci_is_not_configured() -> None:

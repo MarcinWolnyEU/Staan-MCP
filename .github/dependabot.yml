@@ -16,16 +16,17 @@ version: 2
 # The cadence is monthly: this schedules version updates only (security updates are driven by
 # alerts and ignore it), and weekly runs produced PRs faster than they were reviewed. Dependabot
 # has no bi-weekly interval (daily/weekly/monthly/quarterly/semiannually/yearly/cron only).
-updates:
-  - package-ecosystem: uv
-    directory: /
+#
+# Each run opens at most two PRs: the `actions` group (github-actions) and the `dependencies`
+# multi-ecosystem group, which combines every uv, docker and pre-commit update (majors included)
+# into one PR. A multi-ecosystem group takes its schedule from `multi-ecosystem-groups`; the
+# member entries only say which dependencies join it (`patterns`) and may not set
+# `commit-message`, which the group sets instead.
+multi-ecosystem-groups:
+  dependencies:
     schedule: { interval: monthly }
-    cooldown: { default-days: 7 }
     commit-message: { prefix: build, include: scope }
-    groups:
-      python-dependencies:
-        patterns: ["*"]
-        update-types: [minor, patch]
+updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
@@ -34,13 +35,18 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown: { default-days: 7 }
   - package-ecosystem: docker
     directory: /
-    schedule: { interval: monthly }
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown: { default-days: 7 }
-    commit-message: { prefix: build, include: scope }
   - package-ecosystem: pre-commit
     directory: /
-    schedule: { interval: monthly }
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown: { default-days: 7 }
-    commit-message: { prefix: ci, include: scope }
