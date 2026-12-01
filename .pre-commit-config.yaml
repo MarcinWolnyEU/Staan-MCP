@@ -23,7 +23,7 @@ repos:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: f368fb366ff7f2f808dd324b83a6d32267799e19 # frozen: v0.17.2
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix, --show-fixes, --exit-non-zero-on-fix]
@@ -37,7 +37,7 @@ repos:
     hooks:
       - id: typos
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0494aa7fa1314e98913a41227d8f0a515b2c1049 # frozen: 0.38.2
+    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df # frozen: 0.39.0
     hooks:
       - id: check-github-workflows
       - id: check-dependabot
@@ -46,7 +46,7 @@ repos:
         files: ^server\.json$
         args: [--schemafile, https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json]
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: c92afdf2c6ca336aaa8f39e2bd8d48f62dbd8e1f # frozen: v1.31.1
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
         args: [--no-online-audits]
@@ -59,7 +59,7 @@ repos:
     hooks:
       - id: actionlint
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: f690817de25831a37094ca35af5ada05c909ff1c # frozen: v4.19.3
+    rev: fb3d172721d67324b2b85cce07abe9caa3cea492 # frozen: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
