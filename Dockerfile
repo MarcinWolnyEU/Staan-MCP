@@ -14,9 +14,9 @@
 # ecosystem) only recognises that form; a tag built from an ARG (`uv:${UV_VERSION}`) makes it skip
 # the line, so do not reintroduce ARGs here. The uv tag is bumped by Dependabot independently of
 # the `uv-version` dependency group in pyproject.toml (tests/repo only checks the major version). Both images ship amd64 and arm64.
-FROM ghcr.io/astral-sh/uv:0.13.11@sha256:1ea230654c80de5037be1cee4885211349a1cbae3606d4d69c9bd975783759e1 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS builder
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS builder
 COPY --from=uv /uv /uvx /bin/
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_NO_DEV=1
 WORKDIR /app
@@ -31,7 +31,7 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable --extra oauth
 
-FROM python:3.14-slim-trixie@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS runtime
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 LABEL org.opencontainers.image.title="staan-mcp" \
       org.opencontainers.image.description="MCP server for the Staan API: web search and grounded answers." \
       org.opencontainers.image.source="https://github.com/MarcinWolnyEU/Staan-MCP" \
